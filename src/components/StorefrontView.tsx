@@ -102,6 +102,41 @@ export function StorefrontView({
         className="pt-4 sm:pt-8 px-3.5 sm:px-6 max-w-[1200px] mx-auto"
       >
         <div className="relative rounded-2xl overflow-hidden border border-white/12 bg-[#080B1D] min-h-[340px] sm:min-h-[470px] lg:min-h-[510px] flex flex-col justify-between shadow-[0_24px_56px_-28px_rgba(0,0,0,0.9)]">
+          {/* Mobile-first Framed Hero Visual Stage (no cropping on narrow screens) */}
+          <div className="md:hidden relative z-10 m-3 mb-0 rounded-xl overflow-hidden border border-white/12 bg-[#040714] aspect-[16/10]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`mobile-${currentHeroCourse?.id ?? 'default-hero'}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: SMOOTH_EASE }}
+                className="relative w-full h-full"
+              >
+                <img
+                  src={heroBgSrc}
+                  alt=""
+                  aria-hidden="true"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-40"
+                />
+                <img
+                  src={heroBgSrc}
+                  alt={currentHeroCourse?.title ?? 'the.astro.academy'}
+                  referrerPolicy="no-referrer"
+                  onError={() => {
+                    if (currentHeroCourse) {
+                      setBrokenImages((prev) => ({ ...prev, [currentHeroCourse.id]: true }));
+                    }
+                  }}
+                  className="relative z-10 w-full h-full object-contain"
+                />
+              </motion.div>
+            </AnimatePresence>
+            <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#050510]/70 via-transparent to-transparent" />
+          </div>
+
+          {/* Desktop Full-Bleed Hero Background */}
           <AnimatePresence mode="wait">
             <motion.div
               key={currentHeroCourse?.id ?? 'default-hero'}
@@ -109,7 +144,7 @@ export function StorefrontView({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.75, ease: SMOOTH_EASE }}
-              className="absolute inset-0 z-0"
+              className="hidden md:block absolute inset-0 z-0"
             >
               <img
                 src={heroBgSrc}
@@ -120,7 +155,7 @@ export function StorefrontView({
                     setBrokenImages((prev) => ({ ...prev, [currentHeroCourse.id]: true }));
                   }
                 }}
-                className="w-full h-full object-cover opacity-55 sm:opacity-60"
+                className="w-full h-full object-cover object-center opacity-60"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#050510] via-[#050510]/88 to-[#050510]/35" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050510] via-[#050510]/30 to-[#050510]/45" />
@@ -294,22 +329,22 @@ export function StorefrontView({
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
           <button
             type="button"
             onClick={() => {
               playTap();
               onNavigate('courses');
             }}
-            className="text-left astro-glass astro-card-foil border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group"
+            className="min-w-[82vw] sm:min-w-0 snap-center shrink-0 text-left astro-glass astro-card-foil border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group"
           >
             <div>
-              <div className="aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
+              <div className="aspect-[16/10] sm:aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
                 <img
                   src={publishedCourses[0]?.imageUrl ?? HERO_STUDIO_IMAGE}
                   alt="Cursos de Imágenes, Video, Skills y n8n"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090D1E] via-transparent to-transparent" />
               </div>
@@ -338,15 +373,15 @@ export function StorefrontView({
               playTap();
               onNavigate('resources');
             }}
-            className="text-left astro-glass astro-card-foil border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group"
+            className="min-w-[82vw] sm:min-w-0 snap-center shrink-0 text-left astro-glass astro-card-foil border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group"
           >
             <div>
-              <div className="aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
+              <div className="aspect-[16/10] sm:aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
                 <img
                   src={PROMPT_PREVIEW_ART_IMAGE}
                   alt="Álbum de Prompts, Plantillas JSON y Skills IA"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090D1E] via-transparent to-transparent" />
               </div>
@@ -375,15 +410,15 @@ export function StorefrontView({
               playTap();
               onNavigate('forum');
             }}
-            className="text-left astro-glass astro-card-foil border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group sm:col-span-2 lg:col-span-1"
+            className="min-w-[82vw] sm:min-w-0 snap-center shrink-0 text-left astro-glass astro-card-foil border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group sm:col-span-2 lg:col-span-1"
           >
             <div>
-              <div className="aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
+              <div className="aspect-[16/10] sm:aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
                 <img
                   src={publishedCourses[2]?.imageUrl ?? HERO_STUDIO_IMAGE}
                   alt="Foro comunitario con perfiles personalizables"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090D1E] via-transparent to-transparent" />
               </div>
@@ -672,12 +707,12 @@ export function StorefrontView({
       {/* INSTRUCTOR PROFILE */}
       <section className="px-3.5 sm:px-6 max-w-[1200px] mx-auto">
         <div className="astro-glass border border-white/10 rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8">
-          <div className="w-24 h-24 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-white/15 bg-[#050510] shrink-0">
+          <div className="w-24 h-24 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-[#00F0FF]/25 shadow-[0_0_24px_-8px_rgba(0,240,255,0.35)] bg-[#050510] shrink-0">
             <img
               src={CREATOR_PORTRAIT_IMAGE}
               alt="L. Eduardo R. (theAstroBruh)"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           </div>
 

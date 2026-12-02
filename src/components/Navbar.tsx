@@ -186,12 +186,12 @@ export function Navbar({
         </div>
       </header>
 
-      {/* SLEEK MOBILE BOTTOM NAVIGATION DOCK */}
+      {/* SLEEK FLOATING MOBILE BOTTOM NAVIGATION DOCK */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#050817]/94 backdrop-blur-2xl border-t border-white/10 pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] pointer-events-none"
       >
-        <div className="grid grid-cols-5 h-14 px-1">
+        <div className="pointer-events-auto mx-auto max-w-md rounded-2xl bg-[#070B1E]/92 backdrop-blur-2xl border border-white/15 shadow-[0_14px_38px_-8px_rgba(0,0,0,0.92),0_0_24px_-10px_rgba(0,240,255,0.28)] grid grid-cols-5 h-[58px] px-1.5 items-center">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
@@ -204,16 +204,12 @@ export function Navbar({
                   onSelectView(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex flex-col items-center justify-center gap-1 transition-colors duration-150 ${
-                  isActive ? 'text-[#00F0FF]' : 'text-slate-400 active:text-slate-200'
+                className={`relative flex flex-col items-center justify-center gap-0.5 h-11 rounded-xl transition-all duration-200 ${
+                  isActive
+                    ? 'text-[#00F0FF] bg-[#00F0FF]/12 shadow-[inset_0_1px_0_rgba(0,240,255,0.28)]'
+                    : 'text-slate-400 active:scale-95 active:text-slate-200'
                 }`}
               >
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 w-7 h-[2px] rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]"
-                  />
-                )}
                 <Icon className="w-[18px] h-[18px] shrink-0" />
                 <span className="text-[10px] font-medium tracking-tight leading-none whitespace-nowrap">
                   {item.mobileLabel}

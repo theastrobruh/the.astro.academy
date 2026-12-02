@@ -257,7 +257,7 @@ export function CoursesView({
               className="group astro-glass astro-card-foil border border-white/10 rounded-2xl flex flex-col justify-between"
             >
               <div>
-                <div className="aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
+                <div className="aspect-[16/10] sm:aspect-[16/9] bg-[#06091A] overflow-hidden relative border-b border-white/10">
                   {!showFallback ? (
                     <img
                       src={course.imageUrl}
@@ -266,7 +266,7 @@ export function CoursesView({
                       onError={() =>
                         setBrokenImages((prev) => ({ ...prev, [course.id]: true }))
                       }
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#0E1636] to-[#050510] text-slate-300 px-6 text-center">
