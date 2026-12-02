@@ -1,0 +1,6 @@
+{
+  "name": "AstroLab Academy — Cursos, n8n y Monetización para theAstroBruh",
+  "description": "Plataforma demo integral para monetizar el conocimiento técnico de theAstroBruh: academia pública de cursos y recursos n8n, plan de ejecución personalizado, panel administrativo, pasarelas de pago y foro exclusivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
