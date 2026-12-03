@@ -780,13 +780,20 @@ export function ForumView({
         </motion.form>
       )}
 
-      {/* Classic 2000s Subforums Directory Grid */}
+      {/* Structured Subforums Directory Grid */}
       {boardMode === 'index' && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {SUBFORUMS.map((sub) => {
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {SUBFORUMS.map((sub, idx) => {
             const subThreads = threads.filter((t) => t.category === sub.id);
             const subReplies = subThreads.reduce((acc, t) => acc + t.replies.length, 0);
             const isSelected = selectedCategory === sub.id;
+            const accentStyles = [
+              { bar: 'from-[#00F0FF] to-[#38BDF8]', text: 'text-[#00F0FF]', ring: 'border-[#00F0FF] bg-[#00F0FF]/10' },
+              { bar: 'from-[#A78BFA] to-[#818CF8]', text: 'text-[#A78BFA]', ring: 'border-[#A78BFA] bg-[#A78BFA]/10' },
+              { bar: 'from-[#FF007A] to-[#F472B6]', text: 'text-[#FF007A]', ring: 'border-[#FF007A] bg-[#FF007A]/10' },
+              { bar: 'from-[#34D399] to-[#2DD4BF]', text: 'text-[#34D399]', ring: 'border-[#34D399] bg-[#34D399]/10' },
+            ][idx % 4];
+
             return (
               <button
                 key={sub.id}
@@ -795,26 +802,28 @@ export function ForumView({
                   playSwitch();
                   setSelectedCategory(isSelected ? 'Todos' : sub.id);
                 }}
-                className={`text-left p-4 rounded-xl border transition-all duration-200 flex flex-col justify-between gap-3 ${
+                className={`relative overflow-hidden text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3 ${
                   isSelected
-                    ? 'astro-glass-elevated border-[#00F0FF] bg-[#00F0FF]/10'
+                    ? `astro-glass-elevated ${accentStyles.ring}`
                     : 'astro-glass border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
                 }`}
               >
-                <div className="space-y-1">
+                <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accentStyles.bar} opacity-80`} />
+                <div className="space-y-1.5 pt-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-display text-sm font-bold text-white">{sub.id}</span>
                     <FolderOpen
                       className={`w-4 h-4 shrink-0 ${
-                        isSelected ? 'text-[#00F0FF]' : 'text-slate-400'
+                        isSelected ? accentStyles.text : 'text-slate-400'
                       }`}
                     />
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">{sub.description}</p>
+                  <p className="text-xs text-slate-300 leading-relaxed">{sub.description}</p>
                 </div>
-                <p className="text-[11px] font-mono text-slate-300 tabular-nums pt-2 border-t border-white/10">
-                  {subThreads.length} temas · {subReplies} respuestas
-                </p>
+                <div className="flex items-center justify-between text-[11px] font-mono text-slate-300 tabular-nums pt-2.5 border-t border-white/10">
+                  <span className={accentStyles.text}>{subThreads.length} temas</span>
+                  <span className="text-slate-400">{subReplies} respuestas</span>
+                </div>
               </button>
             );
           })}
