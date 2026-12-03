@@ -321,11 +321,13 @@ export function CoursesView({
                   ) : (
                     <>
                       <span className="text-base sm:text-lg font-display font-bold text-white tabular-nums">
-                        ${STANDARD_COURSE_PRICE_USD} USD{' '}
-                        <span className="text-xs font-normal text-slate-400">c/u</span>
+                        ${course.priceUsd} USD{' '}
+                        <span className="text-xs font-normal text-slate-400">pago único</span>
                       </span>
-                      <p className="text-[11px] text-emerald-400 truncate">
-                        O todos incluidos por ${MEMBERSHIP_MONTHLY_USD}/mes
+                      <p className={`text-[11px] truncate ${course.includedInPro ? 'text-emerald-400' : 'text-amber-300/90'}`}>
+                        {course.includedInPro
+                          ? 'Incluido en tu Membresía AstroLab'
+                          : 'Especialización avanzada · No incluida en membresía'}
                       </p>
                     </>
                   )}
