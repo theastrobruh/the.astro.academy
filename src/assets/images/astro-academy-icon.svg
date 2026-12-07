@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080B10" />
+      <stop offset="100%" stop-color="#0D1F36" />
+    </linearGradient>
+    <linearGradient id="sky" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base container -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="28" y="28" width="456" height="456" rx="92" stroke="#1E3A5F" stroke-opacity="0.45" stroke-width="6" />
+
+  <!-- Open Book / Knowledge Base -->
+  <path d="M116 196C116 180 129 168 145 168H228C243.464 168 256 180.536 256 196V364C256 348.536 243.464 336 228 336H145C129 336 116 324 116 308V196Z"
+        fill="#38BDF8" fill-opacity="0.18" stroke="url(#sky)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M396 196C396 180 383 168 367 168H284C268.536 168 256 180.536 256 196V364C256 348.536 268.536 336 284 336H367C383 336 396 324 396 308V196Z"
+        fill="#38BDF8" fill-opacity="0.18" stroke="url(#sky)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Cosmic Spark / North Star -->
+  <path d="M256 88L270 124L306 138L270 152L256 188L242 152L206 138L242 124L256 88Z"
+        fill="#7DD3FC" stroke="#7DD3FC" stroke-width="8" stroke-linejoin="round" />
+</svg>
