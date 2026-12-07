@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="src/assets/images/astro-academy-icon.svg" alt="the.astro.academy" width="120" height="120" />
+
 <h1>🪐 the.astro.academy</h1>
 
 > **Plataforma educativa, bóveda de recursos y comunidad práctica creada por [theAstroBruh](https://github.com/theastrobruh), inspirada en la estética retro-futurista de [the.astro.os](https://theastrobruh.github.io/the.astro.os/) y [CardGram](https://theastrobruh.github.io/CardGram/).**
